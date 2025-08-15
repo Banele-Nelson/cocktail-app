@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+        <section class="hero">
+            <h2>Discover Exquisite Cocktails</h2>
+            <div class="cta-buttons">
+                <a href="/random" class="btn random-btn">Surprise Me!</a>
+                <a href="/filter" class="btn filter-btn">Filter Options</a>
+            </div>
+        </section>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="error-message">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <section class="cocktail-grid">
+            <% if (Array.isArray(cocktails) && cocktails.length > 0) { %>
+                <% cocktails.forEach(cocktail => { %>
+                    <div class="cocktail-card">
+                        <a href="/cocktail/<%= cocktail.idDrink %>">
+                            <img src="<%= cocktail.strDrinkThumb %>/preview" alt="<%= cocktail.strDrink %>">
+                            <h3><%= cocktail.strDrink %></h3>
+                        </a>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p class="no-results">No cocktails found. Try adjusting your filters.</p>
+            <% } %>
+        </section>
+<%- include('partials/footer') %> 

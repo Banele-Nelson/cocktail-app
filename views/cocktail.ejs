@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+        <section class="cocktail-detail">
+            <div class="cocktail-image">
+                <img src="<%= cocktail.strDrinkThumb %>" alt="<%= cocktail.strDrink %>">
+            </div>
+            <div class="cocktail-info">
+                <h2><%= cocktail.strDrink %></h2>
+                <p class="meta"><%= cocktail.strAlcoholic %> • <%= cocktail.strCategory %> • Served in <%= cocktail.strGlass %></p>
+               
+                <h3>Ingredients</h3>
+                <ul class="ingredients">
+                    <% for (let i = 1; i <= 15; i++) { %>
+                        <% if (cocktail[`strIngredient${i}`]) { %>
+                            <li>
+                                <%= cocktail[`strMeasure${i}`] || '' %> <%= cocktail[`strIngredient${i}`] %>
+                            </li>
+                        <% } %>
+                    <% } %>
+                </ul>
+               
+                <h3>Instructions</h3>
+                <p><%= cocktail.strInstructions %></p>
+               
+                <a href="/" class="btn">Back to Menu</a>
+            </div>
+        </section>
+<%- include('partials/footer') %> 
